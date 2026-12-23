@@ -19,6 +19,8 @@ Machine: Apple M4, 16 GB, macOS 26.6.2, no CUDA. TotalSegmentator and MedSAM ran
 | TotalSegmentator 291 (organs) | downloaded by the package | `98c429f89fd9b3b08890fbb2b4c08c365ad4655fdcadb45efaa29380129fd890` |
 | TotalSegmentator 292 (vertebrae) | downloaded by the package | `7022f71829ef00aa14d790a7667bc18eb1691f2fe5b0a38c475862abc84c2457` |
 | TotalSegmentator 298 (6 mm crop) | downloaded by the package | `3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270` |
+| TotalSegmentator 481 (`tissue_types`) | downloaded by the package, licensed | `db8e662244716fc61d62cca56a164780c46ecc0bf9e255ec3a62336f6910b553` |
+| TotalSegmentator 305 (`vertebrae_body`) | downloaded by the package, open license | `dfa728d147ef64c531be3eea21ef06c8bd1bedeba8d33146ac3bd7a03c73d968` |
 
 ## Notes
 
@@ -29,7 +31,8 @@ Machine: Apple M4, 16 GB, macOS 26.6.2, no CUDA. TotalSegmentator and MedSAM ran
 - **Comp2Comp HU.** Its DICOM reader ignores `RescaleSlope`. We pass in HU instead.
 - **TotalSegmentator usage statistics** are on by default. `eval/smoke_test.py` turns them off
   through `weights/totalseg/config.json`; set `TOTALSEG_HOME_DIR` to that folder for manual runs.
-- **TotalSegmentator `tissue_types`** is not set up yet: it needs a free non-commercial license.
+- **TotalSegmentator `tissue_types`** needs a free non-commercial license, set with
+  `totalseg_set_license`. The key stays in the gitignored config; never commit it.
 
 ## Smoke test
 

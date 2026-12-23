@@ -25,6 +25,7 @@ dev = [
 ]
 # Evaluation-only tools (not needed by the service image).
 eval = [
+    "pyarrow>=27.0.0",
     "pylidc",
     # pylidc imports pkg_resources, which setuptools removed in 81.
     "setuptools<81",
