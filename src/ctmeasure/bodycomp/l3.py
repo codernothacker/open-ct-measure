@@ -9,6 +9,10 @@ import numpy as np
 MIN_AREA_SHARE = 0.5
 # Plausible distance between the middles of neighbouring lumbar bodies.
 LEVEL_GAP_MM = (20.0, 55.0)
+# Plausible height of the L3 body, and the least share of vertebral body on the middle slice that
+# must be labelled L3. Both catch a label that spans two vertebrae or shares one with a neighbour.
+BODY_HEIGHT_MM = (18.0, 40.0)
+MIN_PURITY = 0.8
 
 
 @dataclass(frozen=True)
@@ -34,6 +38,7 @@ def pick_l3_slice(body: np.ndarray, z_mm: np.ndarray, annotated_mm: np.ndarray) 
     middle = float(np.average(z_mm, weights=area))
     inside = np.asarray(z_mm)[area >= MIN_AREA_SHARE * area.max()]
     half_slice = abs(z_mm[1] - z_mm[0]) / 2
+    # These limits assume one solid body. body_problem() rejects masks where that is false.
     low, high = float(inside.min() - half_slice), float(inside.max() + half_slice)
     annotated_mm = np.asarray(annotated_mm, dtype=float)
     candidates = np.flatnonzero((annotated_mm >= low) & (annotated_mm <= high))
@@ -55,3 +60,20 @@ def levels_plausible(middles_mm: dict[str, float]) -> bool:
         return False
     low, high = LEVEL_GAP_MM
     return all(low <= gap <= high for gap in np.diff(found))
+
+
+def body_problem(levels: np.ndarray, bodies: np.ndarray, l3: int, pick: L3Slice, z_mm) -> str:
+    """Why the L3 body can't be trusted, or an empty string.
+
+    ``levels`` holds a level id per voxel and ``bodies`` marks every vertebral body, whatever its
+    level. ``l3`` is the id of L3 in ``levels``.
+    """
+    height = pick.high_mm - pick.low_mm
+    if not BODY_HEIGHT_MM[0] <= height <= BODY_HEIGHT_MM[1]:
+        return f"L3 body is {height:.0f} mm tall"
+    middle = int(np.abs(np.asarray(z_mm) - pick.middle_mm).argmin())
+    on_slice = bodies[middle]
+    share = (levels[middle][on_slice] == l3).mean() if on_slice.any() else 0.0
+    if share < MIN_PURITY:
+        return f"only {share:.0%} of the body on the middle slice is labelled L3"
+    return ""

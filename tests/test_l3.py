@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from ctmeasure.bodycomp.l3 import levels_plausible, pick_l3_slice
+from ctmeasure.bodycomp.l3 import body_problem, levels_plausible, pick_l3_slice
 
 Z = np.arange(0.0, 100.0, 1.0)
 
@@ -53,3 +53,25 @@ def test_empty_mask_raises():
 )
 def test_levels_plausible(middles, expected):
     assert levels_plausible(middles) is expected
+
+
+def problem(l3_mask, other=None):
+    levels = l3_mask * 29
+    if other is not None:
+        levels[other & ~l3_mask] = 30
+    pick = pick_l3_slice(l3_mask, Z, np.array([50.0]))
+    return body_problem(levels, levels > 0, 29, pick, Z)
+
+
+def test_one_whole_body_is_fine():
+    assert problem(block(40, 67), block(70, 97)) == ""
+
+
+def test_l3_covering_two_vertebrae():
+    assert "tall" in problem(block(20, 45) | block(50, 75))
+
+
+def test_vertebra_shared_with_neighbour():
+    half = block(40, 67)
+    half[:, :5] = False
+    assert "only 50%" in problem(half, block(40, 67))

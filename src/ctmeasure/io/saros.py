@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+import pydicom
 import SimpleITK as sitk
 
 IGNORE = 255
@@ -35,6 +36,20 @@ def read_dicom_series(folder: Path) -> sitk.Image:
         raise ValueError(f"{folder}: expected one series, found {len(series)}")
     reader.SetFileNames(reader.GetGDCMSeriesFileNames(str(folder), series[0]))
     return reader.Execute()
+
+
+def largest_gap_ratio(folder: Path) -> float:
+    """Largest distance between neighbouring slices, as a multiple of the usual distance.
+
+    ITK places slices evenly whatever their real positions, so missing slices squash the volume
+    without an error. A complete series gives 1.
+    """
+    tags = ["ImagePositionPatient", "ImageOrientationPatient"]
+    headers = [pydicom.dcmread(f, specific_tags=tags) for f in sorted(folder.glob("*.dcm"))]
+    row, column = np.reshape(np.array(headers[0].ImageOrientationPatient, float), (2, 3))
+    positions = np.array([h.ImagePositionPatient for h in headers], float) @ np.cross(row, column)
+    gaps = np.diff(np.sort(positions))
+    return float(gaps.max() / np.median(gaps))
 
 
 def resample_like_saros(image: sitk.Image) -> sitk.Image:

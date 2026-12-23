@@ -5,7 +5,8 @@
 TotalSegmentator labels L2 to L4 on the original CT, then its vertebral body model runs on a crop
 around L3. The middle of the body picks the slice, because the middle of the whole vertebra is
 pulled down by the spinous process. Safe to stop and rerun: finished cases are kept, and cases
-that are still downloading are left for the next run.
+that are still downloading are left for the next run. Masks are cached, so after a rule change
+delete the l3.json files and rerun: only the decision is computed again.
 
 Writes data/saros/l3/<case>/ and manifests/saros_l3.csv.
 """
@@ -22,7 +23,7 @@ import pandas as pd
 import SimpleITK as sitk
 from smoke_test import disable_totalseg_stats, run
 
-from ctmeasure.bodycomp.l3 import levels_plausible, pick_l3_slice
+from ctmeasure.bodycomp.l3 import body_problem, levels_plausible, pick_l3_slice
 from ctmeasure.io import saros
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,7 @@ OUT = ROOT / "data/saros/l3"
 LEVELS = {"L4": 28, "L3": 29, "L2": 30}  # ids in TotalSegmentator's "total" task
 BODY = 1  # id in its "vertebrae_body" task
 MARGIN_MM = 60
+MAX_GAP_RATIO = 1.5  # more than this between two slices means some are missing
 
 
 def z_positions(image: sitk.Image) -> np.ndarray:
@@ -62,32 +64,50 @@ def segment_body(ct: sitk.Image, l3: np.ndarray, margin_mm: float | None, tmp: P
     return body
 
 
-def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> tuple[dict, dict]:
-    """(result row, arrays for the review picture)."""
-    start = time.monotonic()
-    ct = sitk.DICOMOrient(saros.read_dicom_series(ROOT / "data/saros/ct" / case_id), "LPS")
-    row = {"id": case_id, "exclusion": "", "slice_mm": ct.GetSpacing()[2]}
-    z_mm = z_positions(ct)
+def segment(case_id: str, ct: sitk.Image, margin_mm: float | None) -> tuple:
+    """(level ids, all vertebral bodies near L3) on the CT grid, cached for the normal margin."""
+    cache = OUT / case_id / "masks.npz"
+    if margin_mm == MARGIN_MM and cache.exists():
+        with np.load(cache) as saved:
+            return saved["levels"], saved["bodies"]
     with tempfile.TemporaryDirectory() as name:
         tmp = Path(name)
         sitk.WriteImage(ct, str(tmp / "ct.nii"))
         run("totalseg", "TotalSegmentator", "-i", tmp / "ct.nii", "-o", tmp / "levels.nii", "--ml",
             "-rs", *(f"vertebrae_{level}" for level in LEVELS), "-d", "mps")  # fmt: skip
-        levels = sitk.GetArrayFromImage(read_lps(tmp / "levels.nii"))
+        levels = sitk.GetArrayFromImage(read_lps(tmp / "levels.nii")).astype(np.uint8)
         if levels.shape != ct.GetSize()[::-1]:
             raise ValueError(f"mask {levels.shape} does not match CT {ct.GetSize()[::-1]}")
         l3 = levels == LEVELS["L3"]
-        row["l3_ml"] = l3.sum() * np.prod(ct.GetSpacing()) / 1000
-        if not l3.any():
-            return {**row, "exclusion": "L3_NOT_FOUND"}, {}
-        body = segment_body(ct, l3, margin_mm, tmp)
+        bodies = segment_body(ct, l3, margin_mm, tmp) if l3.any() else l3
+    if margin_mm == MARGIN_MM:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        partial = cache.with_name("partial.npz")
+        np.savez_compressed(partial, levels=levels, bodies=bodies)
+        partial.replace(cache)
+    return levels, bodies
 
+
+def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> tuple[dict, dict]:
+    """(result row, arrays for the review picture)."""
+    start = time.monotonic()
+    ct = sitk.DICOMOrient(saros.read_dicom_series(ROOT / "data/saros/ct" / case_id), "LPS")
+    row = {"id": case_id, "exclusion": "", "slice_mm": ct.GetSpacing()[2]}
+    row["largest_gap_ratio"] = saros.largest_gap_ratio(ROOT / "data/saros/ct" / case_id)
+    if row["largest_gap_ratio"] > MAX_GAP_RATIO:
+        return {**row, "exclusion": "MISSING_SLICES"}, {}
+    z_mm = z_positions(ct)
+    levels, bodies = segment(case_id, ct, margin_mm)
+    l3 = levels == LEVELS["L3"]
+    row["l3_ml"] = l3.sum() * np.prod(ct.GetSpacing()) / 1000
+    if not l3.any():
+        return {**row, "exclusion": "L3_NOT_FOUND"}, {}
     middles = {
-        name: float(z_mm[np.nonzero((levels == value) & body)[0]].mean())
+        name: float(z_mm[np.nonzero((levels == value) & bodies)[0]].mean())
         for name, value in LEVELS.items()
-        if ((levels == value) & body).any()
+        if ((levels == value) & bodies).any()
     }
-    body &= l3
+    body = bodies & l3
     if not body.any():
         return {**row, "exclusion": "L3_BODY_NOT_FOUND"}, {}
     rows = np.flatnonzero(body.any(axis=(1, 2)))
@@ -102,7 +122,8 @@ def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> 
         "l3_high_mm": pick.high_mm,
         "whole_vertebra_shift_mm": float(z_mm[np.nonzero(l3)[0]].mean() - pick.middle_mm),
         "levels_found": " ".join(middles),
-        "levels_plausible": levels_plausible(middles),
+        "level_problem": body_problem(levels, bodies, LEVELS["L3"], pick, z_mm)
+        or ("" if levels_plausible(middles) else "gaps between L2, L3 and L4 are implausible"),
         "touches_scan_edge": bool(rows[0] == 0 or rows[-1] == len(z_mm) - 1),
     }
     middle = int(np.abs(z_mm - pick.middle_mm).argmin())
@@ -124,13 +145,15 @@ def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> 
             "label_slice_mm": float(label_mm[z]),
             "offset_mm": pick.offset_mm,
             # Independent check: the annotators should have called these pixels bone.
-            "body_labelled_bone": float((case.regions[z][body[source]] == saros.BONE).mean()),
+            "body_labelled_bone": float((case.regions[z][body[source]] == saros.BONE).mean())
+            if body[source].any()
+            else 0.0,
         }
         view |= {"axial": case.hu[z].astype(np.int16), "axial_regions": case.regions[z]}
     # The most basic problem wins: a wrong or partial L3 makes the slice choice meaningless.
     if row["touches_scan_edge"]:
         row["exclusion"] = "L3_CUT_OFF"
-    elif not row["levels_plausible"]:
+    elif row["level_problem"]:
         row["exclusion"] = "L3_LEVEL_UNCLEAR"
     row["ct_slice_at_middle"] = middle
     row["seconds"] = time.monotonic() - start
@@ -140,6 +163,7 @@ def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, help="only the first N cases of the random order")
+    parser.add_argument("--cases", nargs="+", help="only these cases")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--full-body-check", metavar="CASE", help="compare crop with whole CT")
     args = parser.parse_args()
@@ -156,6 +180,7 @@ def main():
     cases = pd.read_csv(ROOT / "manifests/saros.csv").query("selected")
     cases = cases.sample(frac=1, random_state=0)
     cases = cases.head(args.limit) if args.limit else cases
+    cases = cases[cases.id.isin(args.cases)] if args.cases else cases
     failed, waiting, ready = [], [], []
     for case in cases.itertuples():
         if (OUT / case.id / "l3.json").exists():

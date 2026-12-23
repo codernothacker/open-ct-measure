@@ -1,8 +1,9 @@
 import numpy as np
+import pydicom
 import pytest
 import SimpleITK as sitk
 
-from ctmeasure.io.saros import check_same_grid, resample_like_saros
+from ctmeasure.io.saros import check_same_grid, largest_gap_ratio, resample_like_saros
 
 
 def volume(size=(8, 6, 50), spacing=(0.8, 0.8, 1.0), origin=(1.0, 2.0, 3.0)):
@@ -38,3 +39,22 @@ def test_same_grid_passes():
 def test_different_grid_is_rejected(other):
     with pytest.raises(ValueError):
         check_same_grid(volume(), other, "case")
+
+
+def write_series(folder, positions):
+    for number, z in enumerate(positions):
+        header = pydicom.Dataset()
+        header.SOPClassUID = pydicom.uid.CTImageStorage
+        header.SOPInstanceUID = pydicom.uid.generate_uid()
+        header.ImagePositionPatient = [0, 0, z]
+        header.ImageOrientationPatient = [1, 0, 0, 0, 1, 0]
+        header.file_meta = pydicom.dataset.FileMetaDataset()
+        header.file_meta.TransferSyntaxUID = pydicom.uid.ExplicitVRLittleEndian
+        header.save_as(folder / f"{number}.dcm", enforce_file_format=True)
+
+
+def test_missing_slice_shows_as_a_large_gap(tmp_path):
+    write_series(tmp_path, [0, 2, 4, 6, 8])
+    assert largest_gap_ratio(tmp_path) == pytest.approx(1)
+    (tmp_path / "2.dcm").unlink()
+    assert largest_gap_ratio(tmp_path) == pytest.approx(2)
