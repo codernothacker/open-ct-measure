@@ -1,0 +1,46 @@
+# --- Data: never commit images or PHI (PLAN.md section 0) ---
+data/
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz
+DL_info.csv
+
+# --- Model weights ---
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+weights/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+envs/*/.venv/
+envs/*/src/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Secrets and local config ---
+.env
+.env.*
+.pylidcrc
+
+# --- OS / editors ---
+.DS_Store
+.idea/
+.vscode/

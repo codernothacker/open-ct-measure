@@ -1,0 +1,60 @@
+[project]
+name = "open-ct-measure"
+version = "0.1.0"
+description = "CT body composition, RECIST lesion and organ measurements with an honest evaluation on public data. Research use only, not for diagnosis."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib",
+    "nibabel",
+    "numpy",
+    "pandas",
+    "pydicom",
+    "reportlab",
+    "scikit-image",
+    "scipy",
+    "simpleitk",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+# Evaluation-only tools (not needed by the service image).
+eval = [
+    "pylidc",
+    # pylidc imports pkg_resources, which setuptools removed in 81.
+    "setuptools<81",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.24,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev", "eval"]
+
+[tool.uv.build-backend]
+module-name = "ctmeasure"
+
+[tool.uv.sources]
+# PyPI pylidc 0.2.3 (2022) uses np.int/np.float/np.bool, removed in numpy 1.24.
+# Upstream main fixes that; tarball, not git, because the repo has a broken submodule.
+pylidc ={ url = "https://github.com/notmatthancock/pylidc/archive/2cb87f19d4a3f99d527c35a8daad43578419cc1b.tar.gz" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["envs/*/src"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+"envs/c2c/run.py" = ["E402"]  # sys.path is set before importing the Comp2Comp checkout

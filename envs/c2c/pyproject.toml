@@ -1,0 +1,26 @@
+[project]
+name = "ctmeasure-env-c2c"
+version = "0.0.0"
+description = "Isolated environment for Comp2Comp's 2D muscle and adipose tissue pipeline"
+requires-python = "==3.11.*"
+# Comp2Comp itself comes from a source checkout, see setup.sh. Its setup.py also asks for PyTorch
+# and two TotalSegmentator forks, which the 2D pipeline does not use.
+dependencies = [
+    # On Apple Silicon, TensorFlow 2.12 is published as tensorflow-macos.
+    "tensorflow==2.12.0; sys_platform != 'darwin' or platform_machine != 'arm64'",
+    "tensorflow-macos==2.12.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy==1.23.5",
+    "h5py",
+    "matplotlib",
+    "nibabel",
+    "opencv-python-headless<4.11",
+    "pandas<2.3",
+    "pydicom<3",
+    "scikit-image",
+    "scipy",
+    "tqdm",
+    "wget",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,13 @@
+[project]
+name = "ctmeasure-env-medsam"
+version = "0.0.0"
+description = "Isolated environment for MedSAM (SAM ViT-B architecture with MedSAM weights)"
+requires-python = "==3.12.*"
+dependencies = ["segment-anything", "torch", "torchvision", "numpy", "scikit-image", "simpleitk"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# MedSAM's own setup.py force-installs CUDA packages; its weights load into upstream SAM ViT-B.
+segment-anything = { url = "https://github.com/facebookresearch/segment-anything/archive/dca509fe793f601edb92606367a655c15ac00fdf.tar.gz" }
