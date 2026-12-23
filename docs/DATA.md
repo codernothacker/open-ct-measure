@@ -81,3 +81,27 @@ Each source collection also has its own citation; add these before publishing.
 ## Pancreas-CT (smoke test only)
 
 Cases PANCREAS_0002 and PANCREAS_0080, CC BY 3.0. https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU
+
+## Phase 3 plan: lesions (checked 2026-12-23, nothing downloaded yet)
+
+| Dataset | License | Full size | What we need |
+|---|---|---|---|
+| DeepLesion | "The usage of the data set is unrestricted" (NIH FAQ, question 7) | 238 GB | Key slices of the test split: 4,817 images, about 1 GB |
+| LIDC-IDRI | CC BY 3.0 (NCI Imaging Data Commons index) | 128 GB of CT, 1,010 patients | 125 patients, about 16 GB |
+| ULS23 part 1 (optional) | CC BY-NC-SA 4.0 (Zenodo 10035161) | 15.9 GB | All of it, since the archive is split; non-commercial |
+
+- **DeepLesion test split:** 4,927 lesions, 4,912 after dropping those flagged as possibly noisy, from
+  663 patients. By long axis: 786 up to 10 mm, 1,828 of 10 to 20, 1,825 of 20 to 50, 473 above 50.
+  Lesion types are labelled in this split.
+- **DeepLesion source:** NIH shares it as large zip files. A third-party copy on Hugging Face
+  (`farrell236/DeepLesion`, branch `Images_png`) serves single images, which avoids the 238 GB. The
+  copy states CC BY-SA 4.0, which is not NIH's wording. Before relying on it, compare a sample of
+  its images with an NIH zip file.
+- **LIDC-IDRI source:** NCI's public S3 buckets, like SAROS.
+
+**Was MedSAM trained on them?** Its paper lists its CT training sets (Supplementary Table 1, Nature
+Communications 2024, 10.1038/s41467-024-44824-z). Neither DeepLesion nor LIDC-IDRI is among them.
+One risk remains: the list includes the CT Lymph Nodes collection (176 scans), which comes from the
+NIH Clinical Center, as DeepLesion does. Some patients could be in both, and this can't be checked
+from public data. Report DeepLesion results with and without its lymph node types (mediastinum and
+abdomen) as a sensitivity check.
