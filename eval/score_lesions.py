@@ -26,6 +26,7 @@ Writes results/lesions/: diameter_metrics.csv, by_group.csv, recist_flips.csv an
 """
 
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import matplotlib
 
@@ -49,11 +50,13 @@ TRIALS = 100_000
 RESAMPLES = 1000
 
 
-def measure_all(table: pd.DataFrame, boxes: pd.DataFrame) -> pd.DataFrame:
+def measure_all(
+    table: pd.DataFrame, boxes: pd.DataFrame, folder: Path = DATA / "medsam"
+) -> pd.DataFrame:
     truth, spacing = numbers(table.Lesion_diameters_Pixel_), numbers(table.Spacing_mm_px_)
     rows = []
     for image, group in boxes.groupby("image"):
-        path = (DATA / "medsam" / image).with_suffix(".npz")
+        path = (folder / image).with_suffix(".npz")
         if not path.exists():
             continue
         masks = read_masks(path)
