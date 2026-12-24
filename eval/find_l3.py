@@ -31,6 +31,7 @@ OUT = ROOT / "data/saros/l3"
 LEVELS = {"L4": 28, "L3": 29, "L2": 30}  # ids in TotalSegmentator's "total" task
 BODY = 1  # id in its "vertebrae_body" task
 MARGIN_MM = 60
+EDGE_MM = 5
 MAX_GAP_RATIO = 1.5  # more than this between two slices means some are missing
 
 
@@ -88,6 +89,17 @@ def segment(case_id: str, ct: sitk.Image, margin_mm: float | None) -> tuple:
     return levels, bodies
 
 
+def whole_in_scan(body: np.ndarray, z_mm: np.ndarray) -> bool:
+    """False if the body is absent or cut off, when its middle says nothing about the gaps.
+
+    TotalSegmentator often leaves the last slices of a scan empty, so close to the edge counts.
+    """
+    found = z_mm[body.any(axis=(1, 2))]
+    if not len(found):
+        return False
+    return bool(found.min() - z_mm.min() > EDGE_MM and z_mm.max() - found.max() > EDGE_MM)
+
+
 def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> tuple[dict, dict]:
     """(result row, arrays for the review picture)."""
     start = time.monotonic()
@@ -102,14 +114,14 @@ def process(case_id: str, labels: Path, margin_mm: float | None = MARGIN_MM) -> 
     row["l3_ml"] = l3.sum() * np.prod(ct.GetSpacing()) / 1000
     if not l3.any():
         return {**row, "exclusion": "L3_NOT_FOUND"}, {}
-    middles = {
-        name: float(z_mm[np.nonzero((levels == value) & bodies)[0]].mean())
-        for name, value in LEVELS.items()
-        if ((levels == value) & bodies).any()
-    }
     body = bodies & l3
     if not body.any():
         return {**row, "exclusion": "L3_BODY_NOT_FOUND"}, {}
+    middles = {
+        name: float(z_mm[np.nonzero((levels == value) & bodies)[0]].mean())
+        for name, value in LEVELS.items()
+        if whole_in_scan((levels == value) & bodies, z_mm) or name == "L3"
+    }
     rows = np.flatnonzero(body.any(axis=(1, 2)))
 
     case = saros.load_case(ROOT / "data/saros/ct" / case_id, labels)

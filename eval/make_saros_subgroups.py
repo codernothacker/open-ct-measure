@@ -2,7 +2,8 @@
 
     uv run python eval/make_saros_subgroups.py
 
-Writes manifests/saros_subgroups.csv and prints the size of each group.
+Run eval/measure_aorta.py first: contrast_measured comes from the aorta, for the cases that have a
+usable L3 slice. Writes manifests/saros_subgroups.csv and prints the size of each group.
 """
 
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ from ctmeasure.bodycomp.subgroups import MIN_CASES, age_bin, contrast, maker, th
 
 ROOT = Path(__file__).resolve().parents[1]
 TAGS = ["ContrastBolusAgent", "SeriesDescription", "SliceThickness"]
-GROUPS = ["contrast", "thickness", "maker", "sex", "age"]
+GROUPS = ["contrast", "contrast_measured", "thickness", "maker", "sex", "age"]
 
 
 def header(folder: Path) -> dict:
@@ -45,6 +46,9 @@ def main():
         "series_description": headers.SeriesDescription,
         "slice_thickness_mm": thickness,
     })  # fmt: skip
+    aorta = pd.read_csv(ROOT / "manifests/saros_aorta.csv")[["id", "aorta_hu", "contrast_measured"]]
+    table = table.merge(aorta, on="id", how="left", validate="1:1")
+    table["contrast_measured"] = table.contrast_measured.fillna("not measured")
     table.sort_values("id").to_csv(ROOT / "manifests/saros_subgroups.csv", index=False)
     print(f"{len(table)} cases")
     for group in GROUPS:

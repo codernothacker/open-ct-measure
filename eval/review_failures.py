@@ -8,6 +8,12 @@ data/saros/failures/ and are never committed. results/bodycomp/failures.csv list
 in the tag column by looking at the pictures. Tags already there are kept when this runs again.
 
 Tags: wrong_level, arms_in_view, body_cut_off, metal, ascites_or_edema, label_error, other
+Added after looking at the first pictures, because the planned tags did not cover the main causes:
+- fat_in_label: most of the missed area is below -29 HU, fat that SAROS counts as muscle
+- missed_muscle: most of the missed area is -29 to 150 HU, real muscle the model left out
+
+Sorting by area hides arm errors, because muscle counted on an arm cancels muscle missed in the
+torso. The area_on_arms column of metrics.csv shows those cases.
 """
 
 import argparse

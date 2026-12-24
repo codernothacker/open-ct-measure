@@ -2,12 +2,15 @@
 
     uv run python eval/score_bodycomp.py
 
-Scoring rules, fixed before any result was seen:
+Scoring rules, fixed before any result was seen, except muscle_lean:
 - Main analysis ("whole"): the model's full output on the slice against the torso label. If a model
   counts an arm as muscle, that is its error, because a user would get that number.
 - Sensitivity ("torso"): the same with the model's output cut to the torso label.
 - Pixels SAROS marks as ignore are left out of both sides.
-- Muscle is each model's own muscle class. Comp2Comp muscle plus IMAT is reported separately.
+- Muscle is each model's own muscle class. Comp2Comp v0.0.1 never predicts IMAT: not scored.
+- muscle_lean keeps only -29 to 150 HU on both sides, the usual muscle range. SAROS muscle includes
+  the fat between muscle fibres and both models leave it out. Added after a two-case trial run
+  showed this, so it is a sensitivity check and not the main result.
 - Subcutaneous fat is scored as labelled (with skin), then without the outer 2 mm.
 - Visceral fat is compared with a proxy, not a label. See ctmeasure/bodycomp/reference.py.
 
@@ -29,6 +32,7 @@ from ctmeasure.bodycomp.reference import reference_masks
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/bodycomp"
 # (tissue in the reference, class in the model output)
+LEAN_HU = (-29, 150)
 PAIRS = [("muscle", "muscle"), ("sat", "sat"), ("sat_no_skin", "sat"), ("vat_proxy", "vat")]
 
 
@@ -38,11 +42,11 @@ def score_case(case_id: str, saved) -> list[dict]:
     rows = []
     for model in ("c2c", "totalseg"):
         pairs = [(t, t, saved[f"{model}_{c}"]) for t, c in PAIRS]
-        if model == "c2c":
-            with_imat = saved["c2c_muscle"] | saved["c2c_imat"]
-            pairs.append(("muscle", "muscle_with_imat", with_imat))
+        lean = (hu >= LEAN_HU[0]) & (hu <= LEAN_HU[1])
+        pairs.append(("muscle", "muscle_lean", saved[f"{model}_muscle"] & lean))
         for tissue, name, output in pairs:
             label = reference.tissues[tissue]
+            label = label & lean if name == "muscle_lean" else label
             for scope, allowed in (("whole", reference.valid), ("torso", reference.torso)):
                 mask = output & allowed
                 rows.append({

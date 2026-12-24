@@ -22,6 +22,17 @@ def contrast(agent: str, series: str) -> str:
     return "not recorded"
 
 
+def contrast_from_aorta(hu: float) -> str:
+    """ "yes", "no" or "unclear" from the median HU of the aorta.
+
+    Blood without contrast is about 30 to 60 HU. Values from 70 to 100 can be late or weak
+    contrast, or noise, so they are left undecided.
+    """
+    if not hu == hu:  # NaN: aorta not found
+        return "unclear"
+    return "no" if hu < 70 else "yes" if hu >= 100 else "unclear"
+
+
 def thickness_bin(mm: float) -> str:
     if not mm > 0:
         return "not recorded"

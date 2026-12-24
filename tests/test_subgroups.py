@@ -1,6 +1,12 @@
 import pytest
 
-from ctmeasure.bodycomp.subgroups import age_bin, contrast, maker, thickness_bin
+from ctmeasure.bodycomp.subgroups import (
+    age_bin,
+    contrast,
+    contrast_from_aorta,
+    maker,
+    thickness_bin,
+)
 
 
 @pytest.mark.parametrize(
@@ -31,4 +37,11 @@ def test_bins():
     ]  # fmt: skip
     assert [maker(m) for m in ("SIEMENS", "GE MEDICAL SYSTEMS / MIMvista", "Philips", "")] == [
         "Siemens", "GE", "Other", "not recorded",
+    ]  # fmt: skip
+
+
+def test_contrast_from_aorta():
+    values = [40, 69.9, 70, 99.9, 100, 250, float("nan")]
+    assert [contrast_from_aorta(v) for v in values] == [
+        "no", "no", "unclear", "unclear", "yes", "yes", "unclear",
     ]  # fmt: skip
