@@ -28,6 +28,7 @@ eval = [
     "pyarrow>=27.0.0",
     "pylidc",
     # pylidc imports pkg_resources, which setuptools removed in 81.
+    "requests>=2.34.2",
     "setuptools<81",
 ]
 

@@ -1,167 +1,167 @@
-id,contrast,thickness,maker,sex,age,contrast_agent,series_description,slice_thickness_mm
-case_000,yes,2-5 mm,GE,female,<50,H20 &,VENOUS ABD/PELVIS,2.5
-case_001,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_004,yes,2-5 mm,not recorded,female,50-69,,Venous phase    5.0  B30f,5.0
-case_005,yes,2-5 mm,GE,female,50-69,,VENOUS ABD/PELVIS 5/2.5,5.0
-case_010,yes,2-5 mm,Siemens,female,50-69,,arterial,3.0
-case_011,yes,2-5 mm,GE,female,50-69,WATER & OMNI350,VENOUS ABD/PELVIS 2.5MM,2.5
-case_012,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_013,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_015,yes,2-5 mm,Siemens,female,>=70,Opti 320,late,3.0
-case_020,yes,2-5 mm,not recorded,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_021,yes,2-5 mm,Other,female,<50,,arterial,3.0
-case_024,yes,<=2 mm,not recorded,female,>=70,APPLIED,Venous phase    1.5  I30f,1.5
-case_025,yes,2-5 mm,GE,female,50-69,GASTROVIEW & OPTI 320 100cc,VENOUS 2.5,2.5
-case_033,yes,2-5 mm,Siemens,female,50-69,,venous phase  3.0  B40f,3.0
-case_037,yes,<=2 mm,Siemens,female,50-69,ISOVUE,arterial,2.0
-case_043,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_045,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_047,yes,<=2 mm,GE,female,50-69,,PORTAL 1.25mm,1.25
-case_048,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_054,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_059,yes,<=2 mm,not recorded,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_060,yes,2-5 mm,Siemens,female,50-69,APPLIED,Portal  3.0  B40f,3.0
-case_061,yes,2-5 mm,Siemens,female,50-69,APPLIED,Venous Phase  5mm,5.0
-case_062,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_063,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_064,yes,2-5 mm,not recorded,female,>=70,APPLIED,Venous phase    5.0  B30f,5.0
-case_065,yes,<=2 mm,not recorded,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_071,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_073,yes,2-5 mm,GE,female,50-69,OMNIPAQUE 350,61 VENOUS ABD AXIAL 3X2,3.0
-case_076,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_078,yes,2-5 mm,GE,female,50-69,Volumen 1350ml & 125ml Omni 350,arterial,2.5
-case_079,yes,<=2 mm,not recorded,female,>=70,,Venous phase    1.5  I30f,1.5
-case_081,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_089,yes,2-5 mm,Siemens,female,50-69,,VOLUME PORTAL,2.5
-case_090,not recorded,2-5 mm,GE,female,<50,,late,2.5
-case_091,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f   iMAR,1.5
-case_092,yes,2-5 mm,Other,female,50-69,80CC ISO370,Venous/Phase Axial,4.0
-case_096,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_100,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,
-case_101,yes,2-5 mm,Siemens,female,>=70,,P.Venous pha  3.0  B40f,3.0
-case_102,yes,2-5 mm,Siemens,female,>=70,,P.Venous  3.0  B40f,3.0
-case_104,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0
-case_107,yes,2-5 mm,Siemens,female,50-69,,P.Venous pha  3.0  B40f,3.0
-case_113,yes,2-5 mm,Siemens,female,50-69,,P.Venous  3.0  B40f,3.0
-case_119,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_122,yes,2-5 mm,Siemens,female,50-69,None,arterial,5.0
-case_124,yes,2-5 mm,Siemens,female,50-69,APPLIED,arterial,5.0
-case_130,yes,2-5 mm,Siemens,female,>=70,APPLIED,VENOUS  3.0  B30f,3.0
-case_132,yes,2-5 mm,Siemens,female,50-69,None,arterial,5.0
-case_133,yes,2-5 mm,GE,female,>=70,120CC OPTI 320,VENOUS LIVER,2.5
-case_135,not recorded,<=2 mm,Siemens,female,50-69,None,late,1.0
-case_137,yes,2-5 mm,GE,female,50-69,,61 VENOUS ABD AXIAL 3X2,3.0
-case_141,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5
-case_142,yes,2-5 mm,Siemens,female,50-69,,P.Venous pha  3.0  B40f,3.0
-case_144,yes,2-5 mm,Siemens,female,50-69,,P.Venous  3.0  B40f,3.0
-case_149,yes,2-5 mm,not recorded,female,50-69,APPLIED,Venous phase    5.0  B30f,5.0
-case_150,yes,<=2 mm,GE,male,<50,VISI 320 100 ML,arterial,1.25
-case_153,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_154,yes,2-5 mm,Siemens,male,50-69,APPLIED,arterial,5.0
-case_155,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,3.0
-case_157,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_159,yes,2-5 mm,Siemens,male,<50,APPLIED,late,5.0
-case_164,yes,2-5 mm,Siemens,male,50-69,Omnipaque 300,VENOUS,3.0
-case_170,yes,2-5 mm,Siemens,male,50-69,Optiray 320,Arterial Liver,3.0
-case_171,yes,2-5 mm,Siemens,male,50-69,OPTIRAY 320,ARTERIAL LIVER,3.0
-case_175,not recorded,2-5 mm,Other,male,>=70,CONTRAST,late,4.0
-case_186,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_188,yes,2-5 mm,Siemens,male,50-69,,P.Venous  3.0  B40f,3.0
-case_190,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,5.0
-case_191,yes,2-5 mm,Other,male,<50,OPTIRAY 300,arterial,3.0
-case_194,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_196,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_214,yes,2-5 mm,Siemens,male,<50,APPLIED,Venous phase  3.0  B40f,3.0
-case_216,yes,2-5 mm,Siemens,male,>=70,APPLIED,Portal  3.0  B40f,3.0
-case_224,yes,<=2 mm,Siemens,male,50-69,ISOVUE,arterial,2.0
-case_236,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_245,yes,2-5 mm,Siemens,male,50-69,,portal venous  3.0  B40f,3.0
-case_247,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_249,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_250,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_255,yes,2-5 mm,Siemens,male,50-69,Omnipaque 300,VENOUS,3.0
-case_263,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,3.0
-case_274,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_276,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_281,yes,2-5 mm,Siemens,male,50-69,,P.Venous  3.0  B40f,3.0
-case_284,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_286,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,
-case_299,not recorded,2-5 mm,Siemens,male,50-69,None,late,3.0
-case_603,not recorded,2-5 mm,Other,female,50-69,,PET-CT SERIES,4.0
-case_607,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,5.0
-case_608,not recorded,2-5 mm,Siemens,female,<50,,CT WB 5.0 B31f,5.0
-case_616,not recorded,2-5 mm,Siemens,female,50-69,,CT WB 4.0 B31s,4.0
-case_617,not recorded,2-5 mm,Siemens,female,50-69,,CT WB 5.0 B31f,5.0
-case_619,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B41f,3.0
-case_620,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0
-case_621,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0
-case_622,not recorded,2-5 mm,GE,female,>=70,,CT IMAGES,3.75
-case_624,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0
-case_625,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,4.0
-case_635,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0
-case_636,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75
-case_644,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0
-case_651,not recorded,2-5 mm,GE,female,50-69,,CT Soft,3.75
-case_655,not recorded,2-5 mm,GE,female,50-69,,CT IMAGES,5.0
-case_656,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B41f,3.0
-case_658,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  4.0  B31s,4.0
-case_659,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0
-case_660,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,3.0
-case_663,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0
-case_666,not recorded,2-5 mm,Siemens,female,>=70,,CT Spiral 5.0 B40s,5.0
-case_667,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B20f,5.0
-case_671,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,3.75
-case_674,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  4.0  B30s,4.0
-case_678,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75
-case_681,not recorded,2-5 mm,Siemens,female,50-69,,CT Soft,3.0
-case_685,not recorded,2-5 mm,Siemens,female,<50,,CT WB  5.0  B31s,5.0
-case_690,not recorded,2-5 mm,GE,female,>=70,,CT Soft,3.75
-case_696,yes,2-5 mm,GE,female,>=70,Omnipaque 350,CT Soft Contrast,3.75
-case_697,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B31s,5.0
-case_698,not recorded,2-5 mm,Other,female,<50,,PET-CT SERIES,4.0
-case_703,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - BODY RESEARCH,3.75
-case_704,not recorded,2-5 mm,Siemens,female,<50,,CT Soft,3.0
-case_708,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,4.0
-case_710,yes,2-5 mm,GE,female,>=70,GASTROVIEW & 100CC ISOVUE,CT WHOLE BODY,3.75
-case_711,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,5.0
-case_712,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,5.0
-case_713,not recorded,2-5 mm,GE,female,50-69,,PET-CT SERIES,2.5
-case_714,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75
-case_715,not recorded,2-5 mm,GE,female,>=70,,CT Images,5.0
-case_720,not recorded,2-5 mm,GE,female,>=70,,CT Soft,3.75
-case_723,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,3.0
-case_724,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B30f,3.0
-case_726,not recorded,2-5 mm,Siemens,female,not recorded,,CT WB 5.0 B30s,5.0
-case_728,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B30f,5.0
-case_733,not recorded,2-5 mm,Other,female,50-69,,PET-CT SERIES,4.0
-case_737,not recorded,<=2 mm,Siemens,female,50-69,,CT WB  1.0  B30f,1.0
-case_740,not recorded,2-5 mm,GE,female,>=70,,CT Images,5.0
-case_742,not recorded,2-5 mm,Siemens,female,not recorded,,CT WB  3.0  B30f,3.0
-case_744,not recorded,2-5 mm,GE,female,>=70,,PET-CT SERIES,3.75
-case_749,not recorded,<=2 mm,Siemens,female,>=70,,CT WB  1.0  B30f,1.0
-case_753,not recorded,2-5 mm,GE,male,not recorded,,CT IMAGES - BODY - RESEARCH,3.75
-case_757,not recorded,2-5 mm,GE,male,<50,,CT IMAGES,3.75
-case_758,not recorded,2-5 mm,Siemens,male,<50,,CT WB 5.0 B30s,5.0
-case_759,not recorded,2-5 mm,GE,male,>=70,,CT Soft,3.75
-case_779,not recorded,2-5 mm,not recorded,male,>=70,,CT WB  3.0  B30f,3.0
-case_790,not recorded,2-5 mm,GE,male,<50,,CT IMAGES,5.0
-case_807,not recorded,2-5 mm,GE,male,>=70,,CT Images,5.0
-case_808,not recorded,2-5 mm,Siemens,male,not recorded,,CT WB  5.0  B31s,5.0
-case_812,not recorded,2-5 mm,Siemens,male,>=70,,CT WB  4.0  B31s,4.0
-case_813,not recorded,2-5 mm,Siemens,male,>=70,,CT WB  5.0  B31f,5.0
-case_815,not recorded,2-5 mm,GE,male,not recorded,,CT IMAGES - RESEARCH,3.75
-case_820,yes,2-5 mm,Siemens,male,50-69,OMNI350,AC CT WB,5.0
-case_832,not recorded,2-5 mm,Siemens,male,50-69,,CT WB,3.0
-case_839,not recorded,2-5 mm,Siemens,male,50-69,,CT WB  3.0  B30f,3.0
-case_857,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75
-case_869,not recorded,2-5 mm,Siemens,male,50-69,,CT WB 5.0 B31f,5.0
-case_874,not recorded,2-5 mm,GE,male,50-69,,CT IMAGES,3.75
-case_876,not recorded,2-5 mm,Siemens,male,50-69,,CT Spiral 5.0 B40s,5.0
-case_879,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75
-case_880,not recorded,2-5 mm,GE,male,50-69,,CT IMAGES,3.27
-case_882,not recorded,2-5 mm,Siemens,male,50-69,,CT Soft,3.0
-case_891,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75
-case_892,not recorded,2-5 mm,GE,male,>=70,,CT Soft,3.75
-case_895,not recorded,2-5 mm,Siemens,male,50-69,,CT WB 5.0 B31f,5.0
-case_897,not recorded,2-5 mm,GE,male,50-69,,WB STANDARD 2.5,2.5
-case_898,not recorded,2-5 mm,Siemens,male,50-69,,CT Spiral 5.0 B40s,5.0
+id,contrast,thickness,maker,sex,age,contrast_agent,series_description,slice_thickness_mm,aorta_hu,contrast_measured
+case_000,yes,2-5 mm,GE,female,<50,H20 &,VENOUS ABD/PELVIS,2.5,144.0,yes
+case_001,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,,not measured
+case_004,yes,2-5 mm,not recorded,female,50-69,,Venous phase    5.0  B30f,5.0,116.0,yes
+case_005,yes,2-5 mm,GE,female,50-69,,VENOUS ABD/PELVIS 5/2.5,5.0,149.0,yes
+case_010,yes,2-5 mm,Siemens,female,50-69,,arterial,3.0,162.0,yes
+case_011,yes,2-5 mm,GE,female,50-69,WATER & OMNI350,VENOUS ABD/PELVIS 2.5MM,2.5,143.0,yes
+case_012,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,123.0,yes
+case_013,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,106.0,yes
+case_015,yes,2-5 mm,Siemens,female,>=70,Opti 320,late,3.0,121.0,yes
+case_020,yes,2-5 mm,not recorded,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,100.0,yes
+case_021,yes,2-5 mm,Other,female,<50,,arterial,3.0,,not measured
+case_024,yes,<=2 mm,not recorded,female,>=70,APPLIED,Venous phase    1.5  I30f,1.5,,not measured
+case_025,yes,2-5 mm,GE,female,50-69,GASTROVIEW & OPTI 320 100cc,VENOUS 2.5,2.5,120.5,yes
+case_033,yes,2-5 mm,Siemens,female,50-69,,venous phase  3.0  B40f,3.0,182.0,yes
+case_037,yes,<=2 mm,Siemens,female,50-69,ISOVUE,arterial,2.0,211.0,yes
+case_043,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,128.0,yes
+case_045,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,,not measured
+case_047,yes,<=2 mm,GE,female,50-69,,PORTAL 1.25mm,1.25,,not measured
+case_048,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,94.0,unclear
+case_054,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,188.0,yes
+case_059,yes,<=2 mm,not recorded,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,,unclear
+case_060,yes,2-5 mm,Siemens,female,50-69,APPLIED,Portal  3.0  B40f,3.0,154.0,yes
+case_061,yes,2-5 mm,Siemens,female,50-69,APPLIED,Venous Phase  5mm,5.0,183.0,yes
+case_062,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,102.0,yes
+case_063,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,,not measured
+case_064,yes,2-5 mm,not recorded,female,>=70,APPLIED,Venous phase    5.0  B30f,5.0,113.0,yes
+case_065,yes,<=2 mm,not recorded,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,126.0,yes
+case_071,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,117.0,yes
+case_073,yes,2-5 mm,GE,female,50-69,OMNIPAQUE 350,61 VENOUS ABD AXIAL 3X2,3.0,221.0,yes
+case_076,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,231.0,yes
+case_078,yes,2-5 mm,GE,female,50-69,Volumen 1350ml & 125ml Omni 350,arterial,2.5,317.0,yes
+case_079,yes,<=2 mm,not recorded,female,>=70,,Venous phase    1.5  I30f,1.5,,not measured
+case_081,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,140.0,yes
+case_089,yes,2-5 mm,Siemens,female,50-69,,VOLUME PORTAL,2.5,,unclear
+case_090,not recorded,2-5 mm,GE,female,<50,,late,2.5,76.0,unclear
+case_091,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f   iMAR,1.5,115.0,yes
+case_092,yes,2-5 mm,Other,female,50-69,80CC ISO370,Venous/Phase Axial,4.0,111.0,yes
+case_096,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,,not measured
+case_100,not recorded,not recorded,not recorded,female,not recorded,,Pancreas,,,unclear
+case_101,yes,2-5 mm,Siemens,female,>=70,,P.Venous pha  3.0  B40f,3.0,,unclear
+case_102,yes,2-5 mm,Siemens,female,>=70,,P.Venous  3.0  B40f,3.0,154.0,yes
+case_104,yes,2-5 mm,Siemens,female,not recorded,APPLIED,Venous phase    5.0  B30f,5.0,126.0,yes
+case_107,yes,2-5 mm,Siemens,female,50-69,,P.Venous pha  3.0  B40f,3.0,,not measured
+case_113,yes,2-5 mm,Siemens,female,50-69,,P.Venous  3.0  B40f,3.0,132.0,yes
+case_119,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,131.0,yes
+case_122,yes,2-5 mm,Siemens,female,50-69,None,arterial,5.0,101.0,yes
+case_124,yes,2-5 mm,Siemens,female,50-69,APPLIED,arterial,5.0,183.0,yes
+case_130,yes,2-5 mm,Siemens,female,>=70,APPLIED,VENOUS  3.0  B30f,3.0,120.0,yes
+case_132,yes,2-5 mm,Siemens,female,50-69,None,arterial,5.0,,not measured
+case_133,yes,2-5 mm,GE,female,>=70,120CC OPTI 320,VENOUS LIVER,2.5,187.0,yes
+case_135,not recorded,<=2 mm,Siemens,female,50-69,None,late,1.0,76.0,unclear
+case_137,yes,2-5 mm,GE,female,50-69,,61 VENOUS ABD AXIAL 3X2,3.0,161.0,yes
+case_141,yes,<=2 mm,Siemens,female,not recorded,APPLIED,Venous phase    1.5  I30f,1.5,105.0,yes
+case_142,yes,2-5 mm,Siemens,female,50-69,,P.Venous pha  3.0  B40f,3.0,162.0,yes
+case_144,yes,2-5 mm,Siemens,female,50-69,,P.Venous  3.0  B40f,3.0,155.5,yes
+case_149,yes,2-5 mm,not recorded,female,50-69,APPLIED,Venous phase    5.0  B30f,5.0,122.0,yes
+case_150,yes,<=2 mm,GE,male,<50,VISI 320 100 ML,arterial,1.25,,not measured
+case_153,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,,not measured
+case_154,yes,2-5 mm,Siemens,male,50-69,APPLIED,arterial,5.0,143.0,yes
+case_155,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,3.0,92.0,unclear
+case_157,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,,unclear
+case_159,yes,2-5 mm,Siemens,male,<50,APPLIED,late,5.0,65.0,no
+case_164,yes,2-5 mm,Siemens,male,50-69,Omnipaque 300,VENOUS,3.0,,not measured
+case_170,yes,2-5 mm,Siemens,male,50-69,Optiray 320,Arterial Liver,3.0,252.0,yes
+case_171,yes,2-5 mm,Siemens,male,50-69,OPTIRAY 320,ARTERIAL LIVER,3.0,257.0,yes
+case_175,not recorded,2-5 mm,Other,male,>=70,CONTRAST,late,4.0,81.0,unclear
+case_186,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,,not measured
+case_188,yes,2-5 mm,Siemens,male,50-69,,P.Venous  3.0  B40f,3.0,189.0,yes
+case_190,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,5.0,79.0,unclear
+case_191,yes,2-5 mm,Other,male,<50,OPTIRAY 300,arterial,3.0,115.0,yes
+case_194,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,136.0,yes
+case_196,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,,not measured
+case_214,yes,2-5 mm,Siemens,male,<50,APPLIED,Venous phase  3.0  B40f,3.0,151.0,yes
+case_216,yes,2-5 mm,Siemens,male,>=70,APPLIED,Portal  3.0  B40f,3.0,113.0,yes
+case_224,yes,<=2 mm,Siemens,male,50-69,ISOVUE,arterial,2.0,168.0,yes
+case_236,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,143.0,yes
+case_245,yes,2-5 mm,Siemens,male,50-69,,portal venous  3.0  B40f,3.0,210.0,yes
+case_247,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,173.0,yes
+case_249,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,196.5,yes
+case_250,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,,unclear
+case_255,yes,2-5 mm,Siemens,male,50-69,Omnipaque 300,VENOUS,3.0,123.0,yes
+case_263,yes,2-5 mm,Siemens,male,>=70,APPLIED,late,3.0,79.0,unclear
+case_274,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,203.0,yes
+case_276,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,121.0,yes
+case_281,yes,2-5 mm,Siemens,male,50-69,,P.Venous  3.0  B40f,3.0,168.0,yes
+case_284,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,220.0,yes
+case_286,not recorded,not recorded,not recorded,male,not recorded,,Pancreas,,210.0,yes
+case_299,not recorded,2-5 mm,Siemens,male,50-69,None,late,3.0,74.0,unclear
+case_603,not recorded,2-5 mm,Other,female,50-69,,PET-CT SERIES,4.0,47.0,no
+case_607,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,5.0,40.0,no
+case_608,not recorded,2-5 mm,Siemens,female,<50,,CT WB 5.0 B31f,5.0,47.0,no
+case_616,not recorded,2-5 mm,Siemens,female,50-69,,CT WB 4.0 B31s,4.0,41.0,no
+case_617,not recorded,2-5 mm,Siemens,female,50-69,,CT WB 5.0 B31f,5.0,35.0,no
+case_619,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B41f,3.0,38.0,no
+case_620,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0,36.0,no
+case_621,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0,,unclear
+case_622,not recorded,2-5 mm,GE,female,>=70,,CT IMAGES,3.75,48.0,no
+case_624,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0,,not measured
+case_625,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,4.0,,not measured
+case_635,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0,34.0,no
+case_636,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75,,unclear
+case_644,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,5.0,42.0,no
+case_651,not recorded,2-5 mm,GE,female,50-69,,CT Soft,3.75,,unclear
+case_655,not recorded,2-5 mm,GE,female,50-69,,CT IMAGES,5.0,44.0,no
+case_656,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B41f,3.0,50.0,no
+case_658,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  4.0  B31s,4.0,47.0,no
+case_659,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0,40.0,no
+case_660,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,3.0,45.5,no
+case_663,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,4.0,44.0,no
+case_666,not recorded,2-5 mm,Siemens,female,>=70,,CT Spiral 5.0 B40s,5.0,180.0,yes
+case_667,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B20f,5.0,37.0,no
+case_671,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,3.75,44.0,no
+case_674,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  4.0  B30s,4.0,46.0,no
+case_678,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75,45.0,no
+case_681,not recorded,2-5 mm,Siemens,female,50-69,,CT Soft,3.0,39.0,no
+case_685,not recorded,2-5 mm,Siemens,female,<50,,CT WB  5.0  B31s,5.0,37.0,no
+case_690,not recorded,2-5 mm,GE,female,>=70,,CT Soft,3.75,34.5,no
+case_696,yes,2-5 mm,GE,female,>=70,Omnipaque 350,CT Soft Contrast,3.75,153.0,yes
+case_697,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B31s,5.0,,unclear
+case_698,not recorded,2-5 mm,Other,female,<50,,PET-CT SERIES,4.0,46.0,no
+case_703,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - BODY RESEARCH,3.75,46.0,no
+case_704,not recorded,2-5 mm,Siemens,female,<50,,CT Soft,3.0,53.0,no
+case_708,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,4.0,49.0,no
+case_710,yes,2-5 mm,GE,female,>=70,GASTROVIEW & 100CC ISOVUE,CT WHOLE BODY,3.75,192.0,yes
+case_711,not recorded,2-5 mm,Siemens,female,50-69,,PET-CT SERIES,5.0,37.5,no
+case_712,not recorded,2-5 mm,GE,female,<50,,PET-CT SERIES,5.0,41.0,no
+case_713,not recorded,2-5 mm,GE,female,50-69,,PET-CT SERIES,2.5,54.0,no
+case_714,not recorded,2-5 mm,GE,female,not recorded,,CT IMAGES - RESEARCH,3.75,42.0,no
+case_715,not recorded,2-5 mm,GE,female,>=70,,CT Images,5.0,44.0,no
+case_720,not recorded,2-5 mm,GE,female,>=70,,CT Soft,3.75,49.0,no
+case_723,not recorded,2-5 mm,Siemens,female,<50,,PET-CT SERIES,3.0,41.0,no
+case_724,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  3.0  B30f,3.0,43.0,no
+case_726,not recorded,2-5 mm,Siemens,female,not recorded,,CT WB 5.0 B30s,5.0,44.0,no
+case_728,not recorded,2-5 mm,Siemens,female,50-69,,CT WB  5.0  B30f,5.0,33.0,no
+case_733,not recorded,2-5 mm,Other,female,50-69,,PET-CT SERIES,4.0,,not measured
+case_737,not recorded,<=2 mm,Siemens,female,50-69,,CT WB  1.0  B30f,1.0,40.0,no
+case_740,not recorded,2-5 mm,GE,female,>=70,,CT Images,5.0,36.0,no
+case_742,not recorded,2-5 mm,Siemens,female,not recorded,,CT WB  3.0  B30f,3.0,43.0,no
+case_744,not recorded,2-5 mm,GE,female,>=70,,PET-CT SERIES,3.75,44.0,no
+case_749,not recorded,<=2 mm,Siemens,female,>=70,,CT WB  1.0  B30f,1.0,44.0,no
+case_753,not recorded,2-5 mm,GE,male,not recorded,,CT IMAGES - BODY - RESEARCH,3.75,48.0,no
+case_757,not recorded,2-5 mm,GE,male,<50,,CT IMAGES,3.75,50.0,no
+case_758,not recorded,2-5 mm,Siemens,male,<50,,CT WB 5.0 B30s,5.0,48.0,no
+case_759,not recorded,2-5 mm,GE,male,>=70,,CT Soft,3.75,29.0,no
+case_779,not recorded,2-5 mm,not recorded,male,>=70,,CT WB  3.0  B30f,3.0,40.0,no
+case_790,not recorded,2-5 mm,GE,male,<50,,CT IMAGES,5.0,50.0,no
+case_807,not recorded,2-5 mm,GE,male,>=70,,CT Images,5.0,43.0,no
+case_808,not recorded,2-5 mm,Siemens,male,not recorded,,CT WB  5.0  B31s,5.0,34.0,no
+case_812,not recorded,2-5 mm,Siemens,male,>=70,,CT WB  4.0  B31s,4.0,50.0,no
+case_813,not recorded,2-5 mm,Siemens,male,>=70,,CT WB  5.0  B31f,5.0,48.0,no
+case_815,not recorded,2-5 mm,GE,male,not recorded,,CT IMAGES - RESEARCH,3.75,40.0,no
+case_820,yes,2-5 mm,Siemens,male,50-69,OMNI350,AC CT WB,5.0,164.0,yes
+case_832,not recorded,2-5 mm,Siemens,male,50-69,,CT WB,3.0,53.5,no
+case_839,not recorded,2-5 mm,Siemens,male,50-69,,CT WB  3.0  B30f,3.0,40.0,no
+case_857,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75,44.0,no
+case_869,not recorded,2-5 mm,Siemens,male,50-69,,CT WB 5.0 B31f,5.0,37.0,no
+case_874,not recorded,2-5 mm,GE,male,50-69,,CT IMAGES,3.75,50.0,no
+case_876,not recorded,2-5 mm,Siemens,male,50-69,,CT Spiral 5.0 B40s,5.0,54.0,no
+case_879,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75,55.0,no
+case_880,not recorded,2-5 mm,GE,male,50-69,,CT IMAGES,3.27,49.0,no
+case_882,not recorded,2-5 mm,Siemens,male,50-69,,CT Soft,3.0,41.0,no
+case_891,not recorded,2-5 mm,GE,male,50-69,,CT Soft,3.75,37.0,no
+case_892,not recorded,2-5 mm,GE,male,>=70,,CT Soft,3.75,43.0,no
+case_895,not recorded,2-5 mm,Siemens,male,50-69,,CT WB 5.0 B31f,5.0,45.0,no
+case_897,not recorded,2-5 mm,GE,male,50-69,,WB STANDARD 2.5,2.5,41.0,no
+case_898,not recorded,2-5 mm,Siemens,male,50-69,,CT Spiral 5.0 B40s,5.0,58.0,no

@@ -82,12 +82,12 @@ Each source collection also has its own citation; add these before publishing.
 
 Cases PANCREAS_0002 and PANCREAS_0080, CC BY 3.0. https://doi.org/10.7937/K9/TCIA.2016.tNB1kqBU
 
-## Phase 3 plan: lesions (checked 2026-12-23, nothing downloaded yet)
+## Phase 3 plan: lesions (checked 2026-12-23, downloaded 2026-12-24)
 
 | Dataset | License | Full size | What we need |
 |---|---|---|---|
 | DeepLesion | "The usage of the data set is unrestricted" (NIH FAQ, question 7) | 238 GB | Key slices of the test split: 4,817 images, about 1 GB |
-| LIDC-IDRI | CC BY 3.0 (NCI Imaging Data Commons index) | 128 GB of CT, 1,010 patients | 125 patients, about 16 GB |
+| LIDC-IDRI | CC BY 3.0 (NCI Imaging Data Commons index) | 128 GB of CT, 1,010 patients | One slice per nodule for 125 patients; the readers' outlines come with pylidc |
 | ULS23 part 1 (optional) | CC BY-NC-SA 4.0 (Zenodo 10035161) | 15.9 GB | All of it, since the archive is split; non-commercial |
 
 - **DeepLesion test split:** 4,927 lesions, 4,912 after dropping those flagged as possibly noisy, from
@@ -95,8 +95,8 @@ Cases PANCREAS_0002 and PANCREAS_0080, CC BY 3.0. https://doi.org/10.7937/K9/TCI
   Lesion types are labelled in this split.
 - **DeepLesion source:** NIH shares it as large zip files. A third-party copy on Hugging Face
   (`farrell236/DeepLesion`, branch `Images_png`) serves single images, which avoids the 238 GB. The
-  copy states CC BY-SA 4.0, which is not NIH's wording. Before relying on it, compare a sample of
-  its images with an NIH zip file.
+  copy states CC BY-SA 4.0, which is not NIH's wording. Checked 2026-12-24: 40 test images,
+  5 from each of 8 of NIH's 56 zip files, are identical pixel for pixel.
 - **LIDC-IDRI source:** NCI's public S3 buckets, like SAROS.
 
 **Was MedSAM trained on them?** Its paper lists its CT training sets (Supplementary Table 1, Nature

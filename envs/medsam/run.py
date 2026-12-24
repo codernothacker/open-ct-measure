@@ -19,7 +19,8 @@ from skimage.transform import resize
 SIZE = 1024
 
 
-def segment(model, hu, box, window, device):
+def prepare(hu, window):
+    """Slice in HU to the (1, 3, SIZE, SIZE) tensor MedSAM expects."""
     width, level = window
     low = level - width / 2
     image = np.clip((hu - low) / width, 0, 1) * 255
@@ -28,13 +29,15 @@ def segment(model, hu, box, window, device):
     ).astype(np.uint8)
     image = image.astype(np.float32)
     image = (image - image.min()) / max(image.max() - image.min(), 1e-8)
-    x = torch.from_numpy(image)[None, None].repeat(1, 3, 1, 1).to(device)
+    return torch.from_numpy(image)[None, None].repeat(1, 3, 1, 1)
 
-    h, w = hu.shape
+
+def predict(model, embedding, box, shape, device):
+    """Mask (H, W) for one box on an encoded image."""
+    h, w = shape
     scaled = np.asarray(box, np.float32) / [w, h, w, h] * SIZE
     boxes = torch.as_tensor(scaled, dtype=torch.float32, device=device)[None, None]
     with torch.no_grad():
-        embedding = model.image_encoder(x)
         sparse, dense = model.prompt_encoder(points=None, boxes=boxes, masks=None)
         logits, _ = model.mask_decoder(
             image_embeddings=embedding,
@@ -47,6 +50,12 @@ def segment(model, hu, box, window, device):
             torch.sigmoid(logits), size=(h, w), mode="bilinear", align_corners=False
         )
     return (prob[0, 0].cpu().numpy() > 0.5).astype(np.uint8)
+
+
+def segment(model, hu, box, window, device):
+    with torch.no_grad():
+        embedding = model.image_encoder(prepare(hu, window).to(device))
+    return predict(model, embedding, box, hu.shape, device)
 
 
 def main():
