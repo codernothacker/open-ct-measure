@@ -1,0 +1,4 @@
+machine,cores,memory_gib,cases,seconds_per_study,usd_per_hour,usd_per_1000_studies,price_source,price_date,assumes
+a10,4,16,3,110.1,1.307,39.96,https://modal.com/pricing,2026-12-25,"one lesion, one study at a time; no container start, transfer or report"
+cpu,8,16,3,242.3,0.505,34.0,https://modal.com/pricing,2026-12-25,"one lesion, one study at a time; no container start, transfer or report"
+t4,4,16,3,143.5,0.857,34.15,https://modal.com/pricing,2026-12-25,"one lesion, one study at a time; no container start, transfer or report"

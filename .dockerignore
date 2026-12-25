@@ -1,0 +1,15 @@
+# Only what the image needs. Data, weights and private notes must never get in.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!scripts
+!envs/*/pyproject.toml
+!envs/*/uv.lock
+!envs/c2c/setup.sh
+!envs/c2c/run.py
+!envs/medsam/run.py
+!envs/totalseg/run.py
+**/__pycache__

@@ -7,12 +7,14 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
+    "jsonschema>=4.26.0",
     "matplotlib",
     "nibabel",
     "numpy",
     "pandas",
     "pydicom",
     "reportlab",
+    "requests>=2.34.2",
     "scikit-image",
     "scipy",
     "simpleitk",

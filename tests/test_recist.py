@@ -129,3 +129,12 @@ def test_empty_mask():
 def test_3d_mask_is_rejected():
     with pytest.raises(ValueError, match="2D"):
         measure_recist(np.ones((3, 3, 3)), (1.0, 1.0))
+
+
+def test_long_axis_ends_match_its_length():
+    mask = np.zeros((30, 30), bool)
+    mask[5:9, 10:22] = True
+    result = measure_recist(mask, (2.0, 0.5))
+    first, second = np.array(result.long_axis_ends)
+    assert np.linalg.norm(second - first) == pytest.approx(result.long_axis_mm)
+    assert sorted([first[0], second[0]]) == pytest.approx([9.5 * 0.5, 21.5 * 0.5])

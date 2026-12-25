@@ -23,9 +23,9 @@ import numpy as np
 import pandas as pd
 import SimpleITK as sitk
 from find_l3 import read_lps, z_positions
-from scipy import ndimage
 from smoke_test import disable_totalseg_stats, run
 
+from ctmeasure.bodycomp.contrast import NEAR_MM, aorta_hu
 from ctmeasure.bodycomp.subgroups import contrast_from_aorta
 from ctmeasure.io import saros
 
@@ -33,20 +33,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/saros/aorta"
 FULL = ROOT / "data/saros/aorta_full"
 AORTA = 52  # id in TotalSegmentator's "total" task
-MARGIN_MM, NEAR_MM, WALL_MM = 100, 10, 3
+MARGIN_MM = 100
 
 
 def measure(hu: np.ndarray, aorta: np.ndarray, near: np.ndarray, pixel_mm) -> dict:
-    """Median HU inside the aorta on the slices marked near. NaN if too little is found."""
-    inside = np.zeros_like(aorta)
-    for z in np.flatnonzero(near):
-        inside[z] = ndimage.distance_transform_edt(aorta[z], sampling=pixel_mm) > WALL_MM
-    values = hu[inside]
-    enough = len(values) * np.prod(pixel_mm) >= 100  # mm2, about one slice of a normal aorta
-    return {
-        "aorta_hu": float(np.median(values)) if enough else float("nan"),
-        "aorta_pixels": len(values),
-    }
+    value, pixels = aorta_hu(hu, aorta, near, pixel_mm)
+    return {"aorta_hu": value, "aorta_pixels": pixels}
 
 
 def folder(full: bool) -> Path:

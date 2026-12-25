@@ -15,11 +15,15 @@ from scipy.spatial.distance import cdist
 
 @dataclass(frozen=True)
 class RecistMeasurement:
-    """Axis lengths in mm. ``angle_deg`` is the long axis direction, from +x towards +y (down)."""
+    """Axis lengths in mm. ``angle_deg`` is the long axis direction, from +x towards +y (down).
+
+    ``long_axis_ends`` are its two ends as (x, y) in mm from the centre of the first pixel.
+    """
 
     long_axis_mm: float
     short_axis_mm: float
     angle_deg: float
+    long_axis_ends: tuple[tuple[float, float], tuple[float, float]]
 
 
 def largest_component(mask: np.ndarray) -> np.ndarray:
@@ -66,7 +70,8 @@ def measure_recist(mask: np.ndarray, spacing_mm: tuple[float, float]) -> RecistM
 
     short_axis = _longest_chord(centres @ along, centres @ across, along, half)
     angle = float(np.degrees(np.arctan2(along[1], along[0])) % 180)
-    return RecistMeasurement(long_axis, short_axis, angle)
+    ends = (tuple(hull[i].tolist()), tuple(hull[j].tolist()))
+    return RecistMeasurement(long_axis, short_axis, angle, ends)
 
 
 def _longest_chord(
