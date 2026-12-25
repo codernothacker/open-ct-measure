@@ -105,3 +105,24 @@ One risk remains: the list includes the CT Lymph Nodes collection (176 scans), w
 NIH Clinical Center, as DeepLesion does. Some patients could be in both, and this can't be checked
 from public data. Report DeepLesion results with and without its lymph node types (mediastinum and
 abdomen) as a sensitivity check.
+
+## Phase 4: organs (Medical Segmentation Decathlon)
+
+| Dataset | License | Full size | What we use |
+|---|---|---|---|
+| MSD Task03 Liver | CC BY-SA 4.0 | 29 GB, 131 labelled scans | 40 labelled scans, drawn at random with a fixed seed |
+| MSD Task09 Spleen | CC BY-SA 4.0 | 1.6 GB, 41 labelled scans | All 41 |
+
+- **Source:** the public AWS bucket `msd-for-monai`. `eval/download_msd.py` reads single scans out of
+  the archives; `manifests/msd.csv` lists every labelled scan and where it sits.
+- **Labels:** liver and tumours by radiologists (from the LiTS challenge, several sites); spleen
+  semi-automatic, then adjusted by an abdominal radiologist (Memorial Sloan Kettering).
+- **All scans are portal venous phase**, so they cannot be used for the liver-fat flag.
+
+**Was TotalSegmentator trained on it?** Not that we can find, but it can't be excluded. The paper
+(arXiv 2208.05868) says its training CTs came from University Hospital Basel. Public models made first
+drafts of some labels (Supplement S2); for liver and spleen that was a model trained on BTCV, not
+MSD. Version 2, which we use, added scans that were not published, and their source is not stated.
+
+**Citation:** Antonelli M, et al. The Medical Segmentation Decathlon. Nat Commun 13, 4128 (2022).
+https://doi.org/10.1038/s41467-022-30695-9
